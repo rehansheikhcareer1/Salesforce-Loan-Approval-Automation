@@ -1,0 +1,117 @@
+<template>
+    <lightning-card title="New Loan Application" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+            
+            <!-- Applicant Selection -->
+            <lightning-input-field
+                field-name="Applicant__c"
+                value={applicantId}
+                onchange={handleApplicantChange}
+                required>
+            </lightning-input-field>
+
+            <!-- Loan Amount -->
+            <lightning-input
+                type="number"
+                name="loanAmount"
+                label="Loan Amount ($)"
+                value={loanAmount}
+                min="1000"
+                step="100"
+                onchange={handleLoanAmountChange}
+                required
+                class="slds-m-top_small">
+            </lightning-input>
+
+            <!-- Loan Type -->
+            <lightning-combobox
+                name="loanType"
+                label="Loan Type"
+                value={loanType}
+                placeholder="Select Loan Type"
+                options={loanTypeOptions}
+                onchange={handleLoanTypeChange}
+                required
+                class="slds-m-top_small">
+            </lightning-combobox>
+
+            <!-- Loan Term -->
+            <lightning-combobox
+                name="loanTerm"
+                label="Loan Term"
+                value={loanTermMonths}
+                placeholder="Select Term"
+                options={loanTermOptions}
+                onchange={handleLoanTermChange}
+                required
+                class="slds-m-top_small">
+            </lightning-combobox>
+
+            <!-- Interest Rate -->
+            <lightning-input
+                type="number"
+                name="interestRate"
+                label="Interest Rate (%)"
+                value={interestRate}
+                min="0"
+                step="0.1"
+                onchange={handleInterestRateChange}
+                class="slds-m-top_small">
+            </lightning-input>
+
+            <!-- Credit Score (for probability calculation) -->
+            <lightning-input
+                type="number"
+                name="creditScore"
+                label="Credit Score (Optional - for approval estimate)"
+                value={creditScore}
+                min="300"
+                max="850"
+                onchange={handleCreditScoreChange}
+                class="slds-m-top_small">
+            </lightning-input>
+
+            <!-- Annual Income (for probability calculation) -->
+            <lightning-input
+                type="number"
+                name="annualIncome"
+                label="Annual Income (Optional - for approval estimate)"
+                value={annualIncome}
+                min="0"
+                step="1000"
+                onchange={handleAnnualIncomeChange}
+                class="slds-m-top_small">
+            </lightning-input>
+
+            <!-- Approval Probability Display -->
+            <template if:true={showProbability}>
+                <div class="slds-m-top_medium slds-box slds-theme_shade">
+                    <div class="slds-text-align_center">
+                        <div class="slds-text-body_small">Estimated Approval Probability</div>
+                        <div class={probabilityClass}>
+                            <span class="slds-text-heading_large">{approvalProbability}%</span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Submit Button -->
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Submit Application"
+                    title="Submit Application"
+                    onclick={handleSubmit}
+                    disabled={isLoading}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Submitting application..." size="medium"></lightning-spinner>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

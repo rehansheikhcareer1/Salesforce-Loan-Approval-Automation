@@ -1,0 +1,107 @@
+<template>
+    <lightning-card title="Loan Application Dashboard" icon-name="standard:opportunity">
+        
+        <!-- Statistics Section -->
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-box slds-theme_shade slds-text-align_center">
+                        <div class="slds-text-heading_large">{totalApplications}</div>
+                        <div class="slds-text-body_small">Total Applications</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-box slds-theme_success slds-text-align_center">
+                        <div class="slds-text-heading_large">{approvedCount}</div>
+                        <div class="slds-text-body_small">Approved</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-box slds-theme_warning slds-text-align_center">
+                        <div class="slds-text-heading_large">{pendingCount}</div>
+                        <div class="slds-text-body_small">Pending</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-box slds-theme_info slds-text-align_center">
+                        <div class="slds-text-heading_large">{approvalRate}%</div>
+                        <div class="slds-text-body_small">Approval Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        name="status"
+                        label="Filter by Status"
+                        value={selectedStatus}
+                        placeholder="Select Status"
+                        options={statusOptions}
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-align-bottom">
+                    <lightning-button
+                        variant="brand"
+                        label="Refresh"
+                        icon-name="utility:refresh"
+                        onclick={handleRefresh}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <template if:true={hasApplications}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">Application #</th>
+                        <th scope="col">Applicant</th>
+                        <th scope="col">Loan Amount</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Credit Score</th>
+                        <th scope="col">Risk Level</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={applications} for:item="app">
+                        <tr key={app.Id}>
+                            <td>{app.Name}</td>
+                            <td>{app.Applicant__r.First_Name__c} {app.Applicant__r.Last_Name__c}</td>
+                            <td>${app.Loan_Amount__c}</td>
+                            <td>{app.Loan_Type__c}</td>
+                            <td>{app.Applicant__r.Credit_Score__c}</td>
+                            <td>
+                                <lightning-badge label={app.Risk_Level__c}></lightning-badge>
+                            </td>
+                            <td>
+                                <lightning-badge label={app.Status__c}></lightning-badge>
+                            </td>
+                            <td>{app.Application_Date__c}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <!-- No Data Message -->
+        <template if:false={hasApplications}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <p>No loan applications found.</p>
+            </div>
+        </template>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+
+    </lightning-card>
+</template>
